@@ -18,10 +18,10 @@ export const registerSchema = z.object({
 export const bookingSchema = z.object({
   hotelId: z.string(),
   roomTypeId: z.string(),
-  checkIn: z.date(),
-  checkOut: z.date(),
+  checkIn: z.string(),
+  checkOut: z.string(),
   guests: z.number().min(1, 'Minimal 1 tamu'),
-}).refine((data) => data.checkOut > data.checkIn, {
+}).refine((data) => new Date(data.checkOut) > new Date(data.checkIn), {
   message: 'Tanggal check-out harus setelah check-in',
   path: ['checkOut'],
 });
