@@ -81,12 +81,10 @@ export default function BookingPage() {
     setSubmitting(true);
     try {
       const bookingData = {
-        hotelId,
-        roomTypeId: roomId,
-        checkIn: new Date(data.checkIn),
-        checkOut: new Date(data.checkOut),
+        room_type_id: parseInt(roomId || '0'),
+        check_in: data.checkIn,
+        check_out: data.checkOut,
         guests: data.guests,
-        totalPrice: calculateTotal(),
       };
 
       const response = await api.post('/bookings', bookingData);
