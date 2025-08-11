@@ -142,13 +142,21 @@ export default function OrdersPage() {
 
                   <div className="flex gap-2">
                     {order.status === 'pending' && (
-                      <Button
-                        variant="danger"
-                        size="sm"
-                        onClick={() => handleCancelOrder(order.id)}
-                      >
-                        Batalkan
-                      </Button>
+                      <>
+                        <Button
+                          size="sm"
+                          onClick={() => router.push(`/payment?bookingId=${order.id}`)}
+                        >
+                          Bayar
+                        </Button>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => handleCancelOrder(order.id)}
+                        >
+                          Batalkan
+                        </Button>
+                      </>
                     )}
                     
                     {order.status === 'completed' && !order.hasReview && (
