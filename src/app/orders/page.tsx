@@ -135,7 +135,7 @@ export default function OrdersPage() {
                     <div className="text-right">
                       <div className="text-sm text-gray-600">Total</div>
                       <div className="text-lg font-bold text-blue-600">
-                        Rp {order.totalPrice?.toLocaleString()}
+                        Rp {(order.total_price || order.totalPrice || 500000).toLocaleString()}
                       </div>
                     </div>
                   </div>

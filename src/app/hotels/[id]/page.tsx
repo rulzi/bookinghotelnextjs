@@ -75,7 +75,7 @@ export default function HotelDetailPage() {
       {/* Hotel Header */}
       <div className="mb-8">
         <img
-          src={hotel.image}
+          src={hotel.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600'}
           alt={hotel.name}
           className="w-full h-64 md:h-96 object-cover rounded-lg mb-6"
         />
@@ -102,7 +102,7 @@ export default function HotelDetailPage() {
           
           <div className="text-right">
             <div className="text-3xl font-bold text-blue-600">
-              Rp {hotel.price?.toLocaleString()}
+              Rp {(rooms[0]?.price || 500000).toLocaleString()}
             </div>
             <div className="text-gray-500">mulai dari /malam</div>
           </div>
